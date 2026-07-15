@@ -1,0 +1,153 @@
+@import "tailwindcss";
+
+/* ADHD-friendly design system
+   — Soft, warm colors (no harsh reds/greens)
+   — Generous spacing, large text
+   — No streak counters or guilt-trip UI
+   — Rounded, forgiving corners
+   — Gentle shadows, minimal noise
+*/
+
+@theme {
+  --color-focusflow-50: #f5f3ff;
+  --color-focusflow-100: #ede9fe;
+  --color-focusflow-200: #ddd6fe;
+  --color-focusflow-300: #c4b5fd;
+  --color-focusflow-400: #a78bfa;
+  --color-focusflow-500: #8b6cf7;
+  --color-focusflow-600: #7c5cfc;
+  --color-focusflow-700: #6d4ff0;
+  --color-focusflow-800: #5b3fd8;
+  --color-focusflow-900: #4c2fb8;
+
+  --color-warm-50: #faf8f5;
+  --color-warm-100: #f5f0ea;
+  --color-warm-200: #ede4d9;
+  --color-warm-300: #ddd0be;
+  --color-warm-400: #c9b69e;
+  --color-warm-500: #b89d7f;
+  --color-warm-600: #a68565;
+  --color-warm-700: #8b6d51;
+  --color-warm-800: #725843;
+  --color-warm-900: #5d4938;
+
+  --color-soft-green: #86efac;
+  --color-soft-blue: #93c5fd;
+  --color-soft-amber: #fcd34d;
+  --color-soft-coral: #fca5a5;
+
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  * {
+    @apply border-warm-200;
+  }
+
+  html, body {
+    @apply bg-warm-50 text-gray-800 antialiased;
+    font-family: var(--font-sans);
+  }
+
+  /* Large clickable areas for ADHD-friendly UX */
+  button, a, input, select, textarea {
+    @apply transition-all duration-150 ease-in-out;
+  }
+
+  /* No harsh focus outlines - use soft ring instead */
+  *:focus-visible {
+    @apply outline-none ring-2 ring-focusflow-400 ring-offset-2 ring-offset-warm-50;
+  }
+}
+
+@layer components {
+  /* Card component - soft, rounded, no harsh borders */
+  .card {
+    @apply bg-white rounded-2xl shadow-sm border border-warm-100 p-6;
+  }
+
+  /* Primary button - warm, inviting */
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-focusflow-600 
+           px-5 py-3 text-sm font-semibold text-white 
+           hover:bg-focusflow-700 active:bg-focusflow-800 
+           shadow-sm hover:shadow-md transition-all duration-150;
+  }
+
+  /* Secondary button - subtle, friendly */
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl 
+           bg-focusflow-50 text-focusflow-700 
+           px-5 py-3 text-sm font-medium
+           hover:bg-focusflow-100 active:bg-focusflow-200 
+           border border-focusflow-200 transition-all duration-150;
+  }
+
+  /* Ghost button - minimal, quiet */
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl 
+           px-4 py-2.5 text-sm font-medium text-gray-600 
+           hover:bg-warm-100 active:bg-warm-200 transition-all duration-150;
+  }
+
+  /* Input field - soft, spacious */
+  .input-field {
+    @apply w-full rounded-xl border border-warm-200 bg-white px-4 py-3 
+           text-base text-gray-800 placeholder:text-gray-400
+           focus:border-focusflow-400 focus:ring-2 focus:ring-focusflow-200 
+           transition-all duration-150;
+  }
+
+  /* Timer display - big, bold, visible */
+  .timer-display {
+    @apply font-mono text-7xl font-bold tracking-tighter text-gray-800 
+           tabular-nums leading-none;
+  }
+
+  /* Toast/slide-in notification */
+  .nudge-toast {
+    @apply fixed bottom-6 right-6 z-50 max-w-sm rounded-2xl bg-white 
+           shadow-lg border border-warm-100 p-5;
+    animation: slide-up 0.3s ease-out;
+  }
+
+  /* Section heading - warm, friendly */
+  .section-heading {
+    @apply text-lg font-semibold text-gray-700 mb-3;
+  }
+
+  /* Celebrate animation */
+  @keyframes celebrate-bounce {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+  }
+  .celebrate {
+    animation: celebrate-bounce 0.3s ease-in-out 3;
+  }
+
+  @keyframes slide-up {
+    from { transform: translateY(20px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+  }
+  .animate-slide-up {
+    animation: slide-up 0.3s ease-out;
+  }
+
+  @keyframes fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  .animate-fade-in {
+    animation: fade-in 0.3s ease-out;
+  }
+
+  /* Simple confetti-like celebration */
+  @keyframes confetti-fall {
+    0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(100px) rotate(720deg); opacity: 0; }
+  }
+  .confetti-piece {
+    @apply absolute w-2 h-2 rounded-full;
+    animation: confetti-fall 1.5s ease-out forwards;
+  }
+}

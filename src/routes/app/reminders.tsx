@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState, useEffect, useCallback } from "react";
+import AppLayout from "~/components/AppLayout";
 
 export const Route = createFileRoute("/app/reminders")({
   component: NudgesPage,
@@ -47,6 +48,14 @@ function saveNudges(nudges: Nudge[]) {
 }
 
 function NudgesPage() {
+  return (
+    <AppLayout>
+      <NudgesPageContent />
+    </AppLayout>
+  );
+}
+
+function NudgesPageContent() {
   const [nudges, setNudges] = useState<Nudge[]>([]);
   const [text, setText] = useState("");
   const [selectedTime, setSelectedTime] = useState<number | null>(30 * 60 * 1000);

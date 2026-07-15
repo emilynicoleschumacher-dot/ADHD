@@ -1,11 +1,20 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
+import AppLayout from "~/components/AppLayout";
 
 export const Route = createFileRoute("/app/settings")({
   component: SettingsPage,
 });
 
 function SettingsPage() {
+  return (
+    <AppLayout>
+      <SettingsPageContent />
+    </AppLayout>
+  );
+}
+
+function SettingsPageContent() {
   const [cleared, setCleared] = useState(false);
 
   const handleClearAll = () => {

@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
+import AppLayout from "~/components/AppLayout";
 
 export const Route = createFileRoute("/app/reset")({
   component: ResetMyBrain,
@@ -49,6 +50,14 @@ const overwhelmOptions = [
 ];
 
 function ResetMyBrain() {
+  return (
+    <AppLayout>
+      <ResetMyBrainContent />
+    </AppLayout>
+  );
+}
+
+function ResetMyBrainContent() {
   const [step, setStep] = useState<"select" | "action" | "reflect" | "done">(
     "select"
   );

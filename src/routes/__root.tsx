@@ -22,7 +22,7 @@ export const Route = createRootRoute({
         content:
           "FocusFlow is an AI-powered assistant purpose-built for ADHD brains. Start tasks you're stuck on, remember what you'd forget, and stay in flow without shame or friction.",
       },
-      { name: "theme-color", content: "#7c5cfc" },
+      { name: "theme-color", content: "#ff3cbd" },
     ],
     links: [
       { rel: "stylesheet", href: appCss },
@@ -37,17 +37,23 @@ export const Route = createRootRoute({
       },
       {
         rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap",
+        href: "https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap",
       },
     ],
   }),
   notFoundComponent: () => (
-    <div className="flex min-h-dvh flex-col items-center justify-center gap-4 px-6 text-center">
-      <span className="text-5xl">🤷</span>
-      <h1 className="text-2xl font-bold text-gray-700">Hmm, this page doesn't exist</h1>
-      <p className="text-gray-500">No worries — let's get you back on track.</p>
-      <a href="/app/tasks" className="btn-primary mt-2">
-        Go to your tasks
+    <div className="flex min-h-dvh flex-col items-center justify-center gap-4 px-6 text-center"
+      style={{
+        background: "linear-gradient(135deg, #ffd6e8, #d4e6ff)",
+      }}
+    >
+      <span className="text-6xl animate-bounce-in" style={{ fontFamily: "'Fredoka', sans-serif" }}>🤷</span>
+      <h1 className="text-3xl font-bold" style={{ fontFamily: "'Fredoka', sans-serif", color: "#ff3cbd" }}>
+        Hmm, this page doesn't exist!
+      </h1>
+      <p className="text-gray-600 text-lg">No worries — let's get you back on track.</p>
+      <a href="/app/tasks" className="btn-primary mt-2 text-lg">
+        Go to your tasks ✨
       </a>
     </div>
   ),

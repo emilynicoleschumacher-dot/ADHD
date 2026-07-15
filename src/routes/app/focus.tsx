@@ -1,5 +1,6 @@
 import { createFileRoute, useSearch } from "@tanstack/react-router";
 import { useState, useEffect, useRef, useCallback } from "react";
+import AppLayout from "~/components/AppLayout";
 
 export const Route = createFileRoute("/app/focus")({
   component: FocusTimer,
@@ -23,6 +24,14 @@ function formatTime(seconds: number): string {
 
 function FocusTimer() {
   const { task } = Route.useSearch();
+  return (
+    <AppLayout>
+      <FocusTimerContent task={task} />
+    </AppLayout>
+  );
+}
+
+function FocusTimerContent({ task: taskFromSearch }: { task?: string }) {
   const [duration, setDuration] = useState(25);
   const [timeLeft, setTimeLeft] = useState(25 * 60);
   const [isRunning, setIsRunning] = useState(false);
@@ -30,7 +39,7 @@ function FocusTimer() {
   const [sessionCount, setSessionCount] = useState(0);
   const [isFinished, setIsFinished] = useState(false);
   const [showBreakOptions, setShowBreakOptions] = useState(false);
-  const [activeTask, setActiveTask] = useState(task || "");
+  const [activeTask, setActiveTask] = useState(taskFromSearch || "");
   const intervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
 
   // Load session count from localStorage

@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState, useEffect, useCallback } from "react";
+import AppLayout from "~/components/AppLayout";
 
 export const Route = createFileRoute("/app/tasks")({
   component: TaskBreakdown,
@@ -128,6 +129,14 @@ function saveTasks(tasks: Task[]) {
 }
 
 function TaskBreakdown() {
+  return (
+    <AppLayout>
+      <TaskBreakdownContent />
+    </AppLayout>
+  );
+}
+
+function TaskBreakdownContent() {
   const [input, setInput] = useState("");
   const [tasks, setTasks] = useState<Task[]>([]);
   const [activeTask, setActiveTask] = useState<Task | null>(null);

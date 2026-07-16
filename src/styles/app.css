@@ -1,125 +1,206 @@
 @import "tailwindcss";
 
-/* ADHD-friendly design system
-   — Soft, warm colors (no harsh reds/greens)
-   — Generous spacing, large text
-   — No streak counters or guilt-trip UI
-   — Rounded, forgiving corners
-   — Gentle shadows, minimal noise
-*/
+/* ============================================
+   FocusFlow — Duolingo meets Y2K Design System
+   Playful, bold, colorful, and ADHD-friendly
+   ============================================ */
 
 @theme {
-  --color-focusflow-50: #f5f3ff;
-  --color-focusflow-100: #ede9fe;
-  --color-focusflow-200: #ddd6fe;
-  --color-focusflow-300: #c4b5fd;
-  --color-focusflow-400: #a78bfa;
-  --color-focusflow-500: #8b6cf7;
-  --color-focusflow-600: #7c5cfc;
-  --color-focusflow-700: #6d4ff0;
-  --color-focusflow-800: #5b3fd8;
-  --color-focusflow-900: #4c2fb8;
+  /* Y2K-inspired neon palette */
+  --color-ff-pink: #ff3cbd;
+  --color-ff-pink-light: #ff6fd1;
+  --color-ff-pink-dark: #d6008a;
+  --color-ff-blue: #0077ff;
+  --color-ff-blue-light: #4da6ff;
+  --color-ff-blue-dark: #0055cc;
+  --color-ff-purple: #8b5cf6;
+  --color-ff-purple-light: #a78bfa;
+  --color-ff-purple-dark: #6d28d9;
+  --color-ff-hotpink: #ff1493;
+  --color-ff-cyan: #00e5ff;
+  --color-ff-lime: #39ff14;
+  --color-ff-yellow: #ffde34;
+  --color-ff-orange: #ff6b35;
+  --color-ff-green: #22c55e;
 
-  --color-warm-50: #faf8f5;
-  --color-warm-100: #f5f0ea;
-  --color-warm-200: #ede4d9;
-  --color-warm-300: #ddd0be;
-  --color-warm-400: #c9b69e;
-  --color-warm-500: #b89d7f;
-  --color-warm-600: #a68565;
-  --color-warm-700: #8b6d51;
-  --color-warm-800: #725843;
-  --color-warm-900: #5d4938;
+  /* Surface colors - bright but not harsh */
+  --color-ff-surface: #fff5f9;
+  --color-ff-card: #ffffff;
+  --color-ff-bg-gradient-1: #ffd6e8;
+  --color-ff-bg-gradient-2: #d4e6ff;
 
-  --color-soft-green: #86efac;
-  --color-soft-blue: #93c5fd;
-  --color-soft-amber: #fcd34d;
-  --color-soft-coral: #fca5a5;
-
+  --font-display: "Fredoka", "Comic Neue", ui-sans-serif, system-ui, sans-serif;
   --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
 }
 
 @layer base {
   * {
-    @apply border-warm-200;
+    @apply border-ff-pink/20;
   }
 
   html, body {
-    @apply bg-warm-50 text-gray-800 antialiased;
+    background: linear-gradient(135deg, #ffd6e8 0%, #d4e6ff 50%, #ffd6e8 100%);
+    background-attachment: fixed;
+    color: #1a1a2e;
     font-family: var(--font-sans);
+    min-height: 100dvh;
   }
 
-  /* Large clickable areas for ADHD-friendly UX */
   button, a, input, select, textarea {
-    @apply transition-all duration-150 ease-in-out;
+    @apply transition-all duration-200 ease-out;
   }
 
-  /* No harsh focus outlines - use soft ring instead */
   *:focus-visible {
-    @apply outline-none ring-2 ring-focusflow-400 ring-offset-2 ring-offset-warm-50;
+    @apply outline-none ring-2 ring-ff-pink ring-offset-2 ring-offset-ff-surface;
+  }
+
+  ::selection {
+    @apply bg-ff-pink/30 text-ff-pink-dark;
   }
 }
 
 @layer components {
-  /* Card component - soft, rounded, no harsh borders */
+  /* Card - bubbly, with personality */
   .card {
-    @apply bg-white rounded-2xl shadow-sm border border-warm-100 p-6;
+    @apply bg-white/90 backdrop-blur-sm rounded-3xl shadow-lg border-2 border-white/50 p-6;
+    box-shadow: 0 4px 20px rgba(255, 60, 189, 0.1), 0 2px 8px rgba(0, 119, 255, 0.08);
   }
 
-  /* Primary button - warm, inviting */
+  /* Primary button - bouncy gradient */
   .btn-primary {
-    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-focusflow-600 
-           px-5 py-3 text-sm font-semibold text-white 
-           hover:bg-focusflow-700 active:bg-focusflow-800 
-           shadow-sm hover:shadow-md transition-all duration-150;
+    @apply inline-flex items-center justify-center gap-2 rounded-2xl px-6 py-3.5 
+           text-sm font-bold text-white tracking-wide;
+    background: linear-gradient(135deg, #ff3cbd, #8b5cf6);
+    box-shadow: 0 4px 15px rgba(255, 60, 189, 0.3), 0 2px 4px rgba(0, 0, 0, 0.1);
+    font-family: var(--font-display);
+    transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  .btn-primary:hover {
+    transform: scale(1.05) translateY(-2px);
+    box-shadow: 0 6px 25px rgba(255, 60, 189, 0.4);
+  }
+  .btn-primary:active {
+    transform: scale(0.95) translateY(0);
   }
 
-  /* Secondary button - subtle, friendly */
+  /* Secondary button - outlined, playful */
   .btn-secondary {
-    @apply inline-flex items-center justify-center gap-2 rounded-xl 
-           bg-focusflow-50 text-focusflow-700 
-           px-5 py-3 text-sm font-medium
-           hover:bg-focusflow-100 active:bg-focusflow-200 
-           border border-focusflow-200 transition-all duration-150;
+    @apply inline-flex items-center justify-center gap-2 rounded-2xl 
+           px-6 py-3.5 text-sm font-bold;
+    background: white;
+    color: #ff3cbd;
+    border: 2px solid #ff3cbd;
+    font-family: var(--font-display);
+    transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  .btn-secondary:hover {
+    transform: scale(1.05) translateY(-2px);
+    background: linear-gradient(135deg, #fff5f9, #f0e6ff);
+    box-shadow: 0 4px 15px rgba(255, 60, 189, 0.2);
+  }
+  .btn-secondary:active {
+    transform: scale(0.95) translateY(0);
   }
 
   /* Ghost button - minimal, quiet */
   .btn-ghost {
-    @apply inline-flex items-center justify-center gap-2 rounded-xl 
+    @apply inline-flex items-center justify-center gap-2 rounded-2xl 
            px-4 py-2.5 text-sm font-medium text-gray-600 
-           hover:bg-warm-100 active:bg-warm-200 transition-all duration-150;
+           hover:bg-white/50 active:bg-white/80 transition-all duration-150;
   }
 
-  /* Input field - soft, spacious */
+  /* Input field - bubbly, rounded */
   .input-field {
-    @apply w-full rounded-xl border border-warm-200 bg-white px-4 py-3 
+    @apply w-full rounded-2xl border-2 border-ff-pink/30 bg-white/80 px-5 py-3.5 
            text-base text-gray-800 placeholder:text-gray-400
-           focus:border-focusflow-400 focus:ring-2 focus:ring-focusflow-200 
-           transition-all duration-150;
+           focus:border-ff-pink focus:ring-4 focus:ring-ff-pink/20 
+           transition-all duration-200;
   }
 
   /* Timer display - big, bold, visible */
   .timer-display {
     @apply font-mono text-7xl font-bold tracking-tighter text-gray-800 
            tabular-nums leading-none;
+    text-shadow: 0 2px 10px rgba(255, 60, 189, 0.2);
   }
 
   /* Toast/slide-in notification */
   .nudge-toast {
-    @apply fixed bottom-6 right-6 z-50 max-w-sm rounded-2xl bg-white 
-           shadow-lg border border-warm-100 p-5;
-    animation: slide-up 0.3s ease-out;
+    @apply fixed bottom-6 right-6 z-50 max-w-sm rounded-3xl bg-white/95 
+           shadow-xl border-2 border-ff-pink/30 p-5 backdrop-blur-sm;
+    animation: slide-up 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    box-shadow: 0 8px 32px rgba(255, 60, 189, 0.15);
   }
 
-  /* Section heading - warm, friendly */
+  /* Section heading - playful */
   .section-heading {
-    @apply text-lg font-semibold text-gray-700 mb-3;
+    @apply text-lg font-bold text-gray-700 mb-3;
+    font-family: var(--font-display);
   }
 
-  /* Celebrate animation */
+  /* Gradient text */
+  .gradient-text {
+    background: linear-gradient(135deg, #ff3cbd, #8b5cf6, #0077ff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* Sparkle animation */
+  @keyframes sparkle {
+    0%, 100% { opacity: 0; transform: scale(0) rotate(0deg); }
+    50% { opacity: 1; transform: scale(1) rotate(180deg); }
+  }
+  .sparkle {
+    animation: sparkle 1.5s ease-in-out infinite;
+  }
+  .sparkle-delay-1 { animation-delay: 0.3s; }
+  .sparkle-delay-2 { animation-delay: 0.6s; }
+  .sparkle-delay-3 { animation-delay: 0.9s; }
+
+  /* Bouncy entrance */
+  @keyframes bounce-in {
+    0% { transform: scale(0.3); opacity: 0; }
+    50% { transform: scale(1.1); }
+    70% { transform: scale(0.9); }
+    100% { transform: scale(1); opacity: 1; }
+  }
+  .animate-bounce-in {
+    animation: bounce-in 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  /* Wobble animation for buttons */
+  @keyframes wobble {
+    0%, 100% { transform: rotate(0deg); }
+    25% { transform: rotate(-3deg); }
+    75% { transform: rotate(3deg); }
+  }
+  .animate-wobble:hover {
+    animation: wobble 0.3s ease-in-out;
+  }
+
+  /* Float animation for decorative elements */
+  @keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+  }
+  .animate-float {
+    animation: float 3s ease-in-out infinite;
+  }
+
+  /* Pulse glow */
+  @keyframes pulse-glow {
+    0%, 100% { box-shadow: 0 0 20px rgba(255, 60, 189, 0.2); }
+    50% { box-shadow: 0 0 40px rgba(255, 60, 189, 0.4); }
+  }
+  .animate-pulse-glow {
+    animation: pulse-glow 2s ease-in-out infinite;
+  }
+
+  /* Celebrate bounce */
   @keyframes celebrate-bounce {
     0%, 100% { transform: scale(1); }
-    50% { transform: scale(1.05); }
+    50% { transform: scale(1.15); }
   }
   .celebrate {
     animation: celebrate-bounce 0.3s ease-in-out 3;
@@ -141,13 +222,22 @@
     animation: fade-in 0.3s ease-out;
   }
 
-  /* Simple confetti-like celebration */
+  /* Confetti celebration */
   @keyframes confetti-fall {
     0% { transform: translateY(0) rotate(0deg); opacity: 1; }
     100% { transform: translateY(100px) rotate(720deg); opacity: 0; }
   }
   .confetti-piece {
-    @apply absolute w-2 h-2 rounded-full;
+    @apply absolute w-2.5 h-2.5 rounded-full;
     animation: confetti-fall 1.5s ease-out forwards;
+  }
+
+  /* Y2K decorative star */
+  @keyframes spin-star {
+    from { transform: rotate(0deg) scale(0); }
+    to { transform: rotate(360deg) scale(1); }
+  }
+  .y2k-star {
+    animation: spin-star 0.5s ease-out forwards;
   }
 }
